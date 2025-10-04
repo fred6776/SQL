@@ -31,13 +31,10 @@ public class SQLHelper {
     public static void cleanDb() {
         var connection = getConnection();
 
-        runner.execute(connection, "SET FOREIGN_KEY_CHECKS = 0");
+        runner.execute(connection, "DELETE FROM cards;");
+        runner.execute(connection, "DELETE FROM auth_codes;");
+        runner.execute(connection, "DELETE FROM card_transactions;");
+        runner.execute(connection, "DELETE FROM users;");
 
-        runner.execute(connection, "TRUNCATE TABLE users;");
-        runner.execute(connection, "TRUNCATE TABLE cards;");
-        runner.execute(connection, "TRUNCATE TABLE auth_codes;");
-        runner.execute(connection, "TRUNCATE TABLE card_transactions;");
-
-        runner.execute(connection, "SET FOREIGN_KEY_CHECKS = 1");
     }
 }

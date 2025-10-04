@@ -4,6 +4,7 @@ import com.codeborne.selenide.SelenideElement;
 import data.DataHelper;
 
 import static com.codeborne.selenide.Condition.visible;
+import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.$;
 
 public class VerificationPage {
@@ -17,5 +18,9 @@ public class VerificationPage {
     public void validVerify(DataHelper.VerificationCode verificationCode) {
         codeField.setValue(verificationCode.getCode());
         verifyButton.click();
+    }
+
+    public void validEnter() {
+        $(byText("Личный кабинет")).shouldBe(visible);
     }
 }

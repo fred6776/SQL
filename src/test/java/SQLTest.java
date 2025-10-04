@@ -22,6 +22,7 @@ public class SQLTest {
         var verificationPage = loginPage.validLogin(authInfo);
         var verificationCode = DataHelper.getVerificationCodeFor(authInfo);
         verificationPage.validVerify(verificationCode);
+        verificationPage.validEnter();
     }
 
 }
