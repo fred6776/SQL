@@ -1,6 +1,7 @@
 import data.DataHelper;
 import org.junit.jupiter.api.*;
 import org.junit.jupiter.api.Test;
+import page.Dashboard;
 import page.LoginPage;
 
 import static com.codeborne.selenide.Selenide.open;
@@ -22,7 +23,7 @@ public class SQLTest {
         var verificationPage = loginPage.validLogin(authInfo);
         var verificationCode = DataHelper.getVerificationCodeFor(authInfo);
         verificationPage.validVerify(verificationCode);
-        verificationPage.validEnter();
+        new Dashboard("Личный кабинет");
     }
 
 }
